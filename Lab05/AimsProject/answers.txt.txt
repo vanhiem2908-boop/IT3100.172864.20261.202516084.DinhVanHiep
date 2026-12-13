@@ -1,0 +1,114 @@
+LAB 05 – ANSWERS Object-Oriented Techniques
+
+Section 4 – Cart and CartTest
+
+1.  What should be the return type of the toString() method? The return
+    type should be String. The toString() method returns a textual
+    representation of an object. It should not print the information
+    directly; instead, it returns the formatted text so that it can be
+    printed or used elsewhere.
+
+Section 6 – String, StringBuilder and StringBuffer
+
+2.  Why can repeated String concatenation with the + operator be
+    inefficient inside a loop? String objects are immutable. Each
+    concatenation can create a new String and copy the previous contents
+    into it. When a string is repeatedly extended in a loop, this can
+    create many temporary objects and unnecessary copying.
+
+3.  How can StringBuffer or StringBuilder improve repeated
+    concatenation? StringBuffer and StringBuilder are mutable objects.
+    Their append() methods modify the existing buffer instead of
+    creating a new String for every append operation. This generally
+    reduces temporary objects and improves performance for repeated
+    concatenation. StringBuffer is synchronized and suitable when
+    synchronized access is needed; StringBuilder is not synchronized and
+    is usually faster in single-threaded code.
+
+4.  What is garbage in Java, and what is the purpose of the NoGarbage
+    version? Garbage is memory occupied by objects that are no longer
+    reachable by the program. The garbage collector can reclaim this
+    memory. The NoGarbage version improves the
+    file-reading/string-building approach by using a mutable buffer such
+    as StringBuffer instead of repeatedly creating new String objects
+    with +.
+
+Section 14 – Constructors of Whole Classes and Parent Classes
+
+5.  Which classes are aggregates of other classes? In this AIMS design,
+    Cart contains a collection of Media objects, Store contains a
+    collection of Media objects, and CompactDisc contains a collection
+    of Track objects. These are whole-part relationships represented by
+    fields such as ArrayList or ArrayList. The collection-owning class
+    manages references to its contained objects.
+
+6.  What should constructors do for aggregate classes? Constructors
+    should initialize the collection fields so that they are ready to
+    use, for example by creating a new ArrayList. Constructors of child
+    classes should initialize inherited fields by calling an appropriate
+    superclass constructor with super(…), then initialize their own
+    additional fields. This avoids duplicated initialization and keeps
+    objects valid when they are created.
+
+Section 15 – Unique Item in a List
+
+7.  Why should equals() be overridden in Media and Track?
+    ArrayList.contains() uses equals() to determine whether an
+    equivalent element is already present. Overriding equals() allows
+    the program to apply the lab’s definition of equality: two Media
+    objects are equal when their titles are equal; two Track objects are
+    equal when both their titles and lengths are equal. This prevents
+    duplicate logical items from being added.
+
+8.  What happens if the object passed to Media.equals() is not an
+    instance of Media? The method should return false. It should check
+    the object with instanceof before casting it. This avoids a
+    ClassCastException when an unrelated object is passed.
+
+Section 16 – Polymorphism with toString()
+
+9.  Explain what happens when an ArrayList contains Book,
+    DigitalVideoDisc and CompactDisc objects and the program calls
+    toString() in a loop. A Media reference can refer to objects of its
+    subclasses. When the loop calls toString() on each reference, Java
+    uses the overridden toString() method of the actual object’s class
+    at runtime. Therefore, a Book displays book information, a
+    DigitalVideoDisc displays DVD information, and a CompactDisc
+    displays CD information. The same loop can process different media
+    types without checking each concrete class. This demonstrates
+    runtime polymorphism.
+
+Section 17 – Sorting Media in the Cart
+
+10. What class should implement Comparable if the Comparable approach is
+    used? Media should implement Comparable, because Book,
+    DigitalVideoDisc and CompactDisc are all subclasses of Media and the
+    cart stores them as Media objects. This provides one natural
+    ordering for media objects.
+
+11. How should compareTo() be implemented to sort by title then cost, or
+    by cost then title? For title-then-cost ordering, compare the titles
+    alphabetically first. If the titles are equal, compare the costs so
+    that the higher-cost item comes first. For cost-then-title ordering,
+    compare costs in decreasing order first. If the costs are equal,
+    compare titles alphabetically. A compareTo() method should return a
+    negative number, zero, or a positive number according to the
+    comparison result.
+
+12. Can Comparable provide two ordering rules at the same time?
+    No. Comparable defines one natural ordering through a single
+    compareTo() method. It is not designed to provide multiple
+    independent ordering rules for the same class. To support both
+    title-then-cost and cost-then-title ordering, use separate
+    Comparator objects and pass the required comparator to the sorting
+    method.
+
+13. How can DVDs use a different ordering rule: title, then decreasing
+    length, then cost? Use a separate Comparator for DigitalVideoDisc.
+    It should compare DVD titles alphabetically first. If titles are
+    equal, compare lengths in decreasing order. If lengths are also
+    equal, compare costs using the required cost order. Pass this
+    DVD-specific comparator when sorting DVDs. This keeps the DVD
+    ordering rule separate from the general Media comparators.
+
+End of answers.
