@@ -1,0 +1,13 @@
+Câu 1. Làm thế nào để Painter có thể vẽ một điểm khi chỉ nhấn chuột mà không kéo?
+
+Ta cần thiết lập thêm sự kiện On Mouse Pressed cho vùng vẽ và gán vào phương thức xử lý vẽ. Khi người dùng nhấn chuột, chương trình sẽ lấy tọa độ con trỏ và vẽ một điểm tại vị trí đó.
+
+Câu 2. Giải thích cách chuyển từ Store Screen sang Cart Screen.
+
+Đầu tiên, chương trình sử dụng FXMLLoader để tải giao diện Cart Screen từ file FXML. Sau đó, lấy cửa sổ hiện tại và tạo một Scene mới từ giao diện vừa tải. Cuối cùng, sử dụng setScene() để hiển thị Cart Screen thay cho Store Screen.
+
+Câu 3. Điều gì xảy ra nếu không xử lý PlayerException trong Aims?
+
+PlayerException là một checked exception nên khi phương thức play() có thể phát sinh ngoại lệ này, chương trình phải xử lý bằng try-catch hoặc khai báo throws.
+
+Nếu không xử lý, chương trình sẽ gặp lỗi biên dịch. Vì vậy, trong Aims cần sử dụng try-catch để bắt PlayerException và hiển thị thông báo lỗi khi xảy ra sự cố trong quá trình phát Media.
